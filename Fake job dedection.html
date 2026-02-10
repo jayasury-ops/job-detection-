@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Shield</title>
+
+  <!-- ========== CSS (UI Styling) ========== -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: radial-gradient(circle at bottom, #7b2ff7, #0b0220);
+      color: white;
+      text-align: center;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 40px;
+      font-weight: bold;
+    }
+
+    .nav-links span {
+      margin: 0 15px;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 80px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .btn {
+      margin-top: 40px;
+      padding: 15px 35px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #b96cff, #7b2ff7);
+      color: white;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 120px;
+    }
+
+    .card {
+      width: 280px;
+      height: 280px;
+      background: rgba(180, 120, 255, 0.35);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    /* Analyzer Box */
+    .analyzer {
+      width: 70%;
+      margin: 120px auto;
+      padding: 40px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #5a2a82, #2a0b44);
+    }
+
+    input {
+      width: 70%;
+      padding: 15px;
+      border-radius: 25px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .analyze-btn {
+      padding: 12px 25px;
+      border-radius: 20px;
+      border: none;
+      margin-left: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .low { color: #7CFF9B; }
+    .medium { color: #FFD27C; }
+    .high { color: #FF7C7C; }
+
+    .instruction {
+      margin-top: 20px;
+      font-size: 14px;
+      opacity: 0.8;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div>JOB SHIELD</div>
+    <div class="nav-links">
+      <span>HOME</span>
+      <span>ABOUT US</span>
+      <span>CONTACT US</span>
+      <span>LOG IN</span>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+
+
+  <!-- Feature Cards -->
+
+
+  <!-- Analyzer Section -->
+  <div class="analyzer">
+    <input id="jobInput" placeholder="ENTER YOUR JOB DESCRIPTION">
+    <button class="analyze-btn" onclick="analyzeJob()">ANALYSE</button>
+
+    <div class="result" id="resultText"></div>
+
+    <!-- Instructions -->
+    <div class="instruction">
+      <p><b>INSTRUCTIONS (Copy & Paste any ONE):</b></p>
+
+      <p><b>Real Job 1:</b><br>
+      We are hiring a Software Intern for our Bengaluru office. Candidates must have basic knowledge of HTML, CSS, and JavaScript. No registration fees required.</p>
+
+      <p><b>Real Job 2:</b><br>
+      XYZ Technologies is looking for a Data Analyst. This is a full-time role with fixed salary. Interview will be conducted via official company email.</p>
+
+      <p><b>Fake Job:</b><br>
+      Urgent hiring!!! Work from home and earn ₹30,000 per week. Pay ₹2,000 registration fee today to receive offer letter instantly.</p>
+    </div>
+  </div>
+
+  <!-- ========== JavaScript Logic ========== -->
+  <script>
+    function analyzeJob() {
+      const userText = document.getElementById("jobInput").value.toLowerCase().trim();
+      const result = document.getElementById("resultText");
+
+      if (!userText) {
+        result.innerHTML = "❗ Please enter a job description.";
+        result.className = "result medium";
+        return;
+      }
+
+      let risk = "Low";
+      let flags = [];
+
+      if (userText.includes("payment") || userText.includes("fee") || userText.includes("pay")) {
+        risk = "High";
+        flags.push("Requests payment/fee");
+      }
+
+      if (userText.includes("unlimited") || userText.includes("guaranteed") || userText.includes("no interview") || userText.includes("earn")) {
+        if (risk !== "High") risk = "Medium";
+        flags.push("Unrealistic promises");
+      }
+
+      if (userText.includes("@gmail") || userText.includes("@yahoo") || userText.includes("@outlook")) {
+        if (risk !== "High") risk = "Medium";
+        flags.push("Unofficial email");
+      }
+
+      if (userText.includes("immediately") || userText.includes("urgent") || userText.includes("limited time")) {
+        if (risk !== "High") risk = "Medium";
+        flags.push("Urgent/pressuring language");
+      }
+
+      if (!userText.includes("company") && !userText.includes("website")) {
+        if (risk !== "High") risk = "Medium";
+        flags.push("Missing company details");
+      }
+
+      let verdict = risk === "High" ? "⚠️ FAKE JOB" : (risk === "Medium" ? "❓ Suspicious Job" : "✅ REAL JOB");
+
+      result.innerHTML = `
+        <strong class="${risk.toLowerCase()}">${verdict}</strong><br>
+        ${flags.length ? "Key Red Flags: " + flags.join(", ") : ""}
+      `;
+      result.className = "result " + risk.toLowerCase();
+    }
+  </script>
+
+</body>
+</html>
